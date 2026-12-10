@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE UNIVERSE TEST — Your Universe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --paper: #eee7dc;
+  --ink: #38332e;
+  --muted: #8d8174;
+  --line: #ded4c7;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 15%, #d9c9b8 0, transparent 35%),
+    radial-gradient(ellipse at 90% 80%, #d5d4c5 0, transparent 35%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding: 28px 20px 60px;
+}
+
+.topbar {
+  max-width: 1050px;
+  margin: 0 auto 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.brand { font-weight: 700; }
+
+.page {
+  max-width: 1050px;
+  margin: auto;
+  position: relative;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #9a8170;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(54px, 8vw, 88px);
+  line-height: .95;
+  margin: 14px 0;
+}
+
+h1 em { color: #a47d69; }
+
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sheet {
+  background: #f8f4ec;
+  max-width: 900px;
+  margin: auto;
+  padding: clamp(22px, 5vw, 54px);
+  box-shadow: 0 18px 55px #594b3b18;
+  position: relative;
+  transform: rotate(-.35deg);
+}
+
+.sheet:before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #e8dfd3;
+  pointer-events: none;
+}
+
+.sheet-content { position: relative; }
+
+.chapter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.chapter-tag {
+  background: #e4d4c6;
+  color: #725b4d;
+  padding: 8px 12px;
+  transform: rotate(-2deg);
+}
+
+.progress {
+  height: 2px;
+  background: #e8dfd4;
+  margin-bottom: 34px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 3.33%;
+  background: #9d7865;
+  transition: width .3s;
+}
+
+.question-number {
+  color: #a28a77;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 49px);
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
+.hint {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.answer {
+  border: 1px solid transparent;
+  padding: 10px;
+  text-align: left;
+  background: #eee4d9;
+  color: var(--ink);
+  cursor: pointer;
+  transition: .2s;
+  font-family: var(--sans);
+  min-width: 0;
+}
+
+.answer:nth-child(2) { background: #e2e8dc; }
+.answer:nth-child(3) { background: #eee5c9; }
+.answer:nth-child(4) { background: #e1e0e8; }
+
+.answer:hover { transform: translateY(-3px); }
+
+.answer.selected {
+  border: 2px solid #8e6e5d;
+  box-shadow: 0 5px 16px #594b3b18;
+  transform: translateY(-3px);
+}
+
+.art {
+  height: 145px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 13px;
+}
+
+.art:before, .art:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.art-one {
+  background: linear-gradient(140deg, #b6a08b, #e1cfc0 55%, #8e9b86);
+}
+.art-one:before {
+  width: 110px; height: 110px;
+  background: #f1e7d8;
+  top: 20px; left: 25%;
+}
+.art-one:after {
+  width: 65px; height: 65px;
+  background: #8a7968;
+  bottom: -10px; right: 15%;
+}
+
+.art-two {
+  background: linear-gradient(130deg, #b7c5aa, #e7d6bf);
+}
+.art-two:before {
+  width: 120px; height: 120px;
+  background: #d78c70;
+  top: 20px; left: 20%;
+  border-radius: 48% 52% 35% 65%;
+}
+.art-two:after {
+  width: 70px; height: 70px;
+  background: #e9e0ca;
+  bottom: 0; right: 12%;
+}
+
+.art-three {
+  background: linear-gradient(140deg, #d6bd8b, #e8d9b8 50%, #b47f68);
+}
+.art-three:before {
+  width: 130px; height: 130px;
+  background: #a87961;
+  top: 20px; left: 30%;
+}
+.art-three:after {
+  width: 75px; height: 75px;
+  background: #f2e7d4;
+  bottom: -15px; right: 12%;
+}
+
+.art-four {
+  background: linear-gradient(130deg, #aeb0bd, #dcd7d0);
+}
+.art-four:before {
+  width: 115px; height: 145px;
+  background: #e9e2d7;
+  top: 12px; left: 30%;
+  border-radius: 50% 50% 8% 8%;
+}
+.art-four:after {
+  width: 60px; height: 60px;
+  background: #88899b;
+  bottom: 5px; right: 10%;
+}
+
+.answer-title {
+  font-family: var(--serif);
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+
+.answer-desc {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #776d62;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.note {
+  color: #a18d7d;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  transform: rotate(-3deg);
+}
+
+.actions { display: flex; gap: 10px; }
+
+button {
+  font-family: var(--sans);
+}
+
+.next, .back {
+  border: none;
+  padding: 13px 22px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.next {
+  background: #403932;
+  color: white;
+}
+
+.next:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.back {
+  background: transparent;
+  color: var(--muted);
+}
+
+.footer {
+  text-align: center;
+  color: #9b8d7e;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+  body { padding: 20px 12px 40px; }
+  .topbar { margin-bottom: 25px; }
+  .answers { gap: 9px; }
+  .art { height: 105px; }
+  .answer-title { font-size: 21px; }
+  .answer { padding: 7px; }
+  .bottom { align-items: flex-end; }
+  .note { max-width: 100px; }
+  .next, .back { padding: 12px 14px; }
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="brand">YOUR UNIVERSE</div>
+  <div>AN EXPLORATION OF YOU</div>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <div class="eyebrow">A universe of your own</div>
+    <h1>THE UNIVERSE<br><em>TEST</em></h1>
+    <p>Небольшое путешествие к себе.<br>Без правильных и неправильных ответов.</p>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-content">
+      <div class="chapter">
+        <span class="chapter-tag">ГЛАВА 01 · YOU</span>
+        <span id="counter">01 / 30</span>
+      </div>
+
+      <div class="progress">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <div class="question-number" id="questionNumber">ВОПРОС 01</div>
+      <h2 id="question">Какое описание тебе ближе всего?</h2>
+      <div class="hint" id="hint">ВЫБЕРИ ОДИН ВАРИАНТ</div>
+
+      <div class="answers" id="answers">
+        <button class="answer" data-value="explorer">
+          <div class="art art-one"></div>
+          <div class="answer-title">Исследовательница</div>
+          <div class="answer-desc">Мне интересно открывать новое, узнавать и задавать вопросы.</div>
+        </button>
+
+        <button class="answer" data-value="creative">
+          <div class="art art-two"></div>
+          <div class="answer-title">Творческая натура</div>
+          <div class="answer-desc">Мне нравится создавать, придумывать и выражать себя.</div>
+        </button>
+
+        <button class="answer" data-value="impressions">
+          <div class="art art-three"></div>
+          <div class="answer-title">Человек впечатлений</div>
+          <div class="answer-desc">Я люблю эмоции, новые места и красивые моменты.</div>
+        </button>
+
+        <button class="answer" data-value="observer">
+          <div class="art art-four"></div>
+          <div class="answer-title">Наблюдательница</div>
+          <div class="answer-desc">Я замечаю детали, много размышляю и чувствую атмосферу.</div>
+        </button>
+      </div>
+
+      <div class="bottom">
+        <div class="note" id="note">take your time ♡</div>
+        <div class="actions">
+          <button class="back" id="back" hidden>← НАЗАД</button>
+          <button class="next" id="next" disabled>ПРОДОЛЖИТЬ →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">MADE OF YOUR THOUGHTS, DREAMS & LITTLE THINGS</div>
+</main>
+
+<script>
+const questions = [
+  {
+    title: "Какое описание тебе ближе всего?",
+    hint: "ВЫБЕРИ ОДИН ВАРИАНТ",
+    note: "take your time ♡",
+    multiple: false,
+    answers: [
+      ["explorer", "Исследовательница", "Мне интересно открывать новое, узнавать и задавать вопросы."],
+      ["creative", "Творческая натура", "Мне нравится создавать, придумывать и выражать себя."],
+      ["impressions", "Человек впечатлений", "Я люблю эмоции, новые места и красивые моменты."],
+      ["observer", "Наблюдательница", "Я замечаю детали, много размышляю и чувствую атмосферу."]
+    ]
+  },
+  {
+    title: "Что тебе хочется чаще находить в своём личном пространстве?",
+    hint: "МОЖНО ВЫБРАТЬ ДО ТРЁХ ВАРИАНТОВ",
+    note: "choose what feels right",
+    multiple: true,
+    answers: [
+      ["creativity", "Творчество", "Место для идей и собственных проектов."],
+      ["rest", "Отдых", "Возможность замедлиться и выдохнуть."],
+      ["inspiration", "Вдохновение", "Красивые образы, истории и открытия."],
+      ["order", "Порядок", "Структура, ясность и ощущение контроля."],
+      ["beauty", "Эстетика", "Визуальное удовольствие и атмосфера."],
+      ["learning", "Развитие", "Новые знания и интересные темы."]
+    ]
+  }
+];
+
+let current = 0;
+const selected = {};
+
+const answersEl = document.getElementById("answers");
+const next = document.getElementById("next");
+const back = document.getElementById("back");
+
+function render() {
+  const q = questions[current];
+  document.getElementById("question").textContent = q.title;
+  document.getElementById("hint").textContent = q.hint;
+  document.getElementById("note").textContent = q.note;
+  document.getElementById("questionNumber").textContent =
+    "ВОПРОС " + String(current + 1).padStart(2, "0");
+  document.getElementById("counter").textContent =
+    String(current + 1).padStart(2, "0") + " / 30";
+  document.getElementById("progress").style.width =
+    ((current + 1) / 30 * 100) + "%";
+
+  answersEl.innerHTML = "";
+
+  q.answers.forEach(([value, title, desc], index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.type = "button";
+    button.dataset.value = value;
+
+    if (q.multiple) {
+      button.innerHTML = `
+        <div class="answer-title">${title}</div>
+        <div class="answer-desc">${desc}</div>
+      `;
+    } else {
+      button.innerHTML = `
+        <div class="art art-${["one","two","three","four"][index]}"></div>
+        <div class="answer-title">${title}</div>
+        <div class="answer-desc">${desc}</div>
+      `;
+    }
+
+    if ((selected[current] || []).includes(value)) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click", () => choose(value));
+    answersEl.appendChild(button);
+  });
+
+  back.hidden = current === 0;
+  next.textContent = current === 0 ? "ПРОДОЛЖИТЬ →" : "СОХРАНИТЬ →";
+  updateNext();
+}
+
+function choose(value) {
+  const q = questions[current];
+  let values = selected[current] || [];
+
+  if (q.multiple) {
+    if (values.includes(value)) {
+      values = values.filter(item => item !== value);
+    } else if (values.length < 3) {
+      values = [...values, value];
+    }
+  } else {
+    values = [value];
+  }
+
+  selected[current] = values;
+  render();
+}
+
+function updateNext() {
+  next.disabled = !(selected[current] && selected[current].length);
+}
+
+next.addEventListener("click", () => {
+  if (next.disabled) return;
+
+  if (current < questions.length - 1) {
+    current++;
+    render();
+  } else {
+    localStorage.setItem("universe-test-answers", JSON.stringify(selected));
+    document.getElementById("question").textContent = "Твоя история начинается.";
+    document.getElementById("hint").textContent = "ПЕРВЫЕ ОТВЕТЫ СОХРАНЕНЫ";
+    answersEl.innerHTML = "<p>Мы уже сделали первый шаг к твоей вселенной. Следующие вопросы скоро появятся здесь.</p>";
+    next.hidden = true;
+    back.hidden = false;
+  }
+});
+
+back.addEventListener("click", () => {
+  if (current > 0) {
+    current--;
+    next.hidden = false;
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
