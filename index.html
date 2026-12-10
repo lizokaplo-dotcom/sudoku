@@ -4,14 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Your Universe</title>
-
-  <meta
-    name="description"
-    content="A universe of your own. Your personal space for creativity, inspiration and growth."
-  >
-
+  <meta name="description" content="A universe of your own.">
   <link rel="stylesheet" href="css/base.css">
 </head>
 
@@ -26,38 +20,103 @@
     </nav>
   </header>
 
-  <main>
-    <section class="welcome-section">
-      <p class="eyebrow">A UNIVERSE OF YOUR OWN</p>
+  <main class="magazine">
 
-      <h1>Your life,<br>your little universe.</h1>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ISSUE NO. 001 — YOUR PERSONAL UNIVERSE</p>
+        <h1>A little world<br>of <em>your own.</em></h1>
+        <p class="hero-description">
+          A place for all the things that make you, you.
+          Your thoughts, dreams, rituals and discoveries.
+        </p>
+        <a href="#my-space" class="start-button">EXPLORE YOUR UNIVERSE ↗</a>
+      </div>
 
-      <p class="welcome-text">
-        A personal space to play, create, reflect and discover yourself.
-      </p>
-
-      <a class="start-button" href="#my-space">
-        Enter your universe
-      </a>
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000"
+          alt="Soft romantic flowers"
+        >
+        <span class="image-caption">A universe in bloom — 01</span>
+      </div>
     </section>
 
-    <section class="intro-section" id="explore">
-      <p class="eyebrow">DISCOVER YOURSELF</p>
-      <h2>Make room for everything you are.</h2>
+    <section class="editorial-intro" id="explore">
+      <p class="eyebrow">A SPACE TO BE YOURSELF</p>
+      <h2>Not another to-do list.<br><em>A life to be lived.</em></h2>
       <p>
-        Collect inspiration, build little rituals, explore new ideas
-        and make this space truly yours.
+        Collect beautiful moments. Learn something new.
+        Play, create, reflect and find inspiration in everyday life.
       </p>
     </section>
 
-    <section class="space-section" id="my-space">
-      <p class="eyebrow">YOUR PERSONAL SPACE</p>
-      <h2>Something beautiful is growing here.</h2>
+    <section class="universe-grid" id="my-space">
+
+      <article class="feature-card card-journal">
+        <img
+          src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800"
+          alt="Notebook and writing"
+        >
+        <div class="card-content">
+          <span class="card-number">01 / REFLECT</span>
+          <h3>Dear diary.</h3>
+          <p>Your thoughts deserve a beautiful place.</p>
+          <a href="#profile">Discover Journal ↗</a>
+        </div>
+      </article>
+
+      <article class="feature-card card-play">
+        <img
+          src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800"
+          alt="Art and creative inspiration"
+        >
+        <div class="card-content">
+          <span class="card-number">02 / PLAY</span>
+          <h3>Play a little.</h3>
+          <p>Give your mind a moment of joy.</p>
+          <a href="#profile">Discover Play ↗</a>
+        </div>
+      </article>
+
+      <article class="feature-card card-grow">
+        <img
+          src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800"
+          alt="Sunlight in a forest"
+        >
+        <div class="card-content">
+          <span class="card-number">03 / GROW</span>
+          <h3>Slowly, beautifully.</h3>
+          <p>Small rituals. Meaningful changes.</p>
+          <a href="#profile">Discover Grow ↗</a>
+        </div>
+      </article>
+
+      <article class="feature-card card-create">
+        <img
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800"
+          alt="Fashion and personal inspiration"
+        >
+        <div class="card-content">
+          <span class="card-number">04 / CREATE</span>
+          <h3>Collect your world.</h3>
+          <p>Ideas, moods and things you love.</p>
+          <a href="#profile">Discover Create ↗</a>
+        </div>
+      </article>
+
     </section>
+
+    <section class="quote-section">
+      <p class="eyebrow">A LITTLE REMINDER</p>
+      <h2>You are allowed to become<br><em>someone new.</em></h2>
+    </section>
+
   </main>
 
   <footer id="profile">
-    <p>your universe. Made for you.</p>
+    <a class="logo" href="#">your universe<span>.</span></a>
+    <p>A universe of your own.</p>
   </footer>
 
 </body>
