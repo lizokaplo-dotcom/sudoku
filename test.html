@@ -11,8 +11,10 @@
 
 :root {
   --paper: #eee7dc;
+  --sheet: #f8f4ec;
   --ink: #38332e;
   --muted: #8d8174;
+  --accent: #9d7865;
   --line: #ded4c7;
   --serif: 'Instrument Serif', Georgia, serif;
   --sans: 'DM Sans', sans-serif;
@@ -32,12 +34,13 @@ body {
   padding: 28px 20px 60px;
 }
 
+button, textarea { font: inherit; }
+
 .topbar {
   max-width: 1050px;
   margin: 0 auto 34px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
   font-size: 10px;
   letter-spacing: 2px;
   color: var(--muted);
@@ -45,16 +48,9 @@ body {
 
 .brand { font-weight: 700; }
 
-.page {
-  max-width: 1050px;
-  margin: auto;
-  position: relative;
-}
+.page { max-width: 1050px; margin: auto; }
 
-.intro {
-  text-align: center;
-  margin-bottom: 30px;
-}
+.intro { text-align: center; margin-bottom: 30px; }
 
 .eyebrow {
   font-size: 10px;
@@ -80,13 +76,12 @@ h1 em { color: #a47d69; }
 }
 
 .sheet {
-  background: #f8f4ec;
+  background: var(--sheet);
   max-width: 900px;
   margin: auto;
   padding: clamp(22px, 5vw, 54px);
   box-shadow: 0 18px 55px #594b3b18;
   position: relative;
-  transform: rotate(-.35deg);
 }
 
 .sheet:before {
@@ -104,7 +99,7 @@ h1 em { color: #a47d69; }
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
   color: var(--muted);
   font-size: 10px;
   letter-spacing: 1.5px;
@@ -114,7 +109,6 @@ h1 em { color: #a47d69; }
   background: #e4d4c6;
   color: #725b4d;
   padding: 8px 12px;
-  transform: rotate(-2deg);
 }
 
 .progress {
@@ -125,8 +119,8 @@ h1 em { color: #a47d69; }
 
 .progress-fill {
   height: 100%;
-  width: 3.33%;
-  background: #9d7865;
+  width: 0;
+  background: var(--accent);
   transition: width .3s;
 }
 
@@ -141,7 +135,8 @@ h2 {
   font-family: var(--serif);
   font-size: clamp(34px, 5vw, 49px);
   font-weight: 400;
-  margin: 0 0 10px;
+  line-height: 1.05;
+  margin: 0 0 12px;
 }
 
 .hint {
@@ -154,102 +149,29 @@ h2 {
 .answers {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  gap: 12px;
 }
 
 .answer {
   border: 1px solid transparent;
-  padding: 10px;
+  padding: 17px;
   text-align: left;
   background: #eee4d9;
   color: var(--ink);
   cursor: pointer;
   transition: .2s;
-  font-family: var(--sans);
   min-width: 0;
 }
 
-.answer:nth-child(2) { background: #e2e8dc; }
-.answer:nth-child(3) { background: #eee5c9; }
-.answer:nth-child(4) { background: #e1e0e8; }
+.answer:nth-child(4n+2) { background: #e2e8dc; }
+.answer:nth-child(4n+3) { background: #eee5c9; }
+.answer:nth-child(4n+4) { background: #e1e0e8; }
 
-.answer:hover { transform: translateY(-3px); }
+.answer:hover { transform: translateY(-2px); }
 
 .answer.selected {
   border: 2px solid #8e6e5d;
   box-shadow: 0 5px 16px #594b3b18;
-  transform: translateY(-3px);
-}
-
-.art {
-  height: 145px;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 13px;
-}
-
-.art:before, .art:after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-}
-
-.art-one {
-  background: linear-gradient(140deg, #b6a08b, #e1cfc0 55%, #8e9b86);
-}
-.art-one:before {
-  width: 110px; height: 110px;
-  background: #f1e7d8;
-  top: 20px; left: 25%;
-}
-.art-one:after {
-  width: 65px; height: 65px;
-  background: #8a7968;
-  bottom: -10px; right: 15%;
-}
-
-.art-two {
-  background: linear-gradient(130deg, #b7c5aa, #e7d6bf);
-}
-.art-two:before {
-  width: 120px; height: 120px;
-  background: #d78c70;
-  top: 20px; left: 20%;
-  border-radius: 48% 52% 35% 65%;
-}
-.art-two:after {
-  width: 70px; height: 70px;
-  background: #e9e0ca;
-  bottom: 0; right: 12%;
-}
-
-.art-three {
-  background: linear-gradient(140deg, #d6bd8b, #e8d9b8 50%, #b47f68);
-}
-.art-three:before {
-  width: 130px; height: 130px;
-  background: #a87961;
-  top: 20px; left: 30%;
-}
-.art-three:after {
-  width: 75px; height: 75px;
-  background: #f2e7d4;
-  bottom: -15px; right: 12%;
-}
-
-.art-four {
-  background: linear-gradient(130deg, #aeb0bd, #dcd7d0);
-}
-.art-four:before {
-  width: 115px; height: 145px;
-  background: #e9e2d7;
-  top: 12px; left: 30%;
-  border-radius: 50% 50% 8% 8%;
-}
-.art-four:after {
-  width: 60px; height: 60px;
-  background: #88899b;
-  bottom: 5px; right: 10%;
 }
 
 .answer-title {
@@ -264,6 +186,52 @@ h2 {
   color: #776d62;
 }
 
+.art {
+  height: 120px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #c8b3a0, #e6d9c7);
+}
+
+.scale-wrap {
+  background: #eee7dc;
+  padding: 25px;
+}
+
+.scale-wrap input {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.scale-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.scale-current {
+  font-family: var(--serif);
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.text-answer {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: #f2ece3;
+  color: var(--ink);
+  outline: none;
+  line-height: 1.6;
+}
+
+.text-answer:focus { border-color: var(--accent); }
+
 .bottom {
   display: flex;
   justify-content: space-between;
@@ -277,14 +245,9 @@ h2 {
   font-family: var(--serif);
   font-style: italic;
   font-size: 17px;
-  transform: rotate(-3deg);
 }
 
 .actions { display: flex; gap: 10px; }
-
-button {
-  font-family: var(--sans);
-}
 
 .next, .back {
   border: none;
@@ -294,20 +257,9 @@ button {
   letter-spacing: 1px;
 }
 
-.next {
-  background: #403932;
-  color: white;
-}
-
-.next:disabled {
-  opacity: .35;
-  cursor: not-allowed;
-}
-
-.back {
-  background: transparent;
-  color: var(--muted);
-}
+.next { background: #403932; color: white; }
+.next:disabled { opacity: .35; cursor: not-allowed; }
+.back { background: transparent; color: var(--muted); }
 
 .footer {
   text-align: center;
@@ -317,13 +269,22 @@ button {
   margin-top: 35px;
 }
 
+.result {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.result h2 { font-size: 48px; }
+
+.result p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 13px;
+}
+
 @media (max-width: 600px) {
   body { padding: 20px 12px 40px; }
-  .topbar { margin-bottom: 25px; }
-  .answers { gap: 9px; }
-  .art { height: 105px; }
-  .answer-title { font-size: 21px; }
-  .answer { padding: 7px; }
+  .answers { grid-template-columns: 1fr; }
   .bottom { align-items: flex-end; }
   .note { max-width: 100px; }
   .next, .back { padding: 12px 14px; }
@@ -345,9 +306,9 @@ button {
   </section>
 
   <section class="sheet">
-    <div class="sheet-content">
+    <div class="sheet-content" id="testContent">
       <div class="chapter">
-        <span class="chapter-tag">ГЛАВА 01 · YOU</span>
+        <span class="chapter-tag" id="chapter">YOU</span>
         <span id="counter">01 / 30</span>
       </div>
 
@@ -355,38 +316,14 @@ button {
         <div class="progress-fill" id="progress"></div>
       </div>
 
-      <div class="question-number" id="questionNumber">ВОПРОС 01</div>
-      <h2 id="question">Какое описание тебе ближе всего?</h2>
-      <div class="hint" id="hint">ВЫБЕРИ ОДИН ВАРИАНТ</div>
+      <div class="question-number" id="questionNumber"></div>
+      <h2 id="question"></h2>
+      <div class="hint" id="hint"></div>
 
-      <div class="answers" id="answers">
-        <button class="answer" data-value="explorer">
-          <div class="art art-one"></div>
-          <div class="answer-title">Исследовательница</div>
-          <div class="answer-desc">Мне интересно открывать новое, узнавать и задавать вопросы.</div>
-        </button>
-
-        <button class="answer" data-value="creative">
-          <div class="art art-two"></div>
-          <div class="answer-title">Творческая натура</div>
-          <div class="answer-desc">Мне нравится создавать, придумывать и выражать себя.</div>
-        </button>
-
-        <button class="answer" data-value="impressions">
-          <div class="art art-three"></div>
-          <div class="answer-title">Человек впечатлений</div>
-          <div class="answer-desc">Я люблю эмоции, новые места и красивые моменты.</div>
-        </button>
-
-        <button class="answer" data-value="observer">
-          <div class="art art-four"></div>
-          <div class="answer-title">Наблюдательница</div>
-          <div class="answer-desc">Я замечаю детали, много размышляю и чувствую атмосферу.</div>
-        </button>
-      </div>
+      <div class="answers" id="answers"></div>
 
       <div class="bottom">
-        <div class="note" id="note">take your time ♡</div>
+        <div class="note">take your time ♡</div>
         <div class="actions">
           <button class="back" id="back" hidden>← НАЗАД</button>
           <button class="next" id="next" disabled>ПРОДОЛЖИТЬ →</button>
@@ -398,136 +335,257 @@ button {
   <div class="footer">MADE OF YOUR THOUGHTS, DREAMS & LITTLE THINGS</div>
 </main>
 
+<script src="js/questions.js"></script>
+
 <script>
-const questions = [
-  {
-    title: "Какое описание тебе ближе всего?",
-    hint: "ВЫБЕРИ ОДИН ВАРИАНТ",
-    note: "take your time ♡",
-    multiple: false,
-    answers: [
-      ["explorer", "Исследовательница", "Мне интересно открывать новое, узнавать и задавать вопросы."],
-      ["creative", "Творческая натура", "Мне нравится создавать, придумывать и выражать себя."],
-      ["impressions", "Человек впечатлений", "Я люблю эмоции, новые места и красивые моменты."],
-      ["observer", "Наблюдательница", "Я замечаю детали, много размышляю и чувствую атмосферу."]
-    ]
-  },
-  {
-    title: "Что тебе хочется чаще находить в своём личном пространстве?",
-    hint: "МОЖНО ВЫБРАТЬ ДО ТРЁХ ВАРИАНТОВ",
-    note: "choose what feels right",
-    multiple: true,
-    answers: [
-      ["creativity", "Творчество", "Место для идей и собственных проектов."],
-      ["rest", "Отдых", "Возможность замедлиться и выдохнуть."],
-      ["inspiration", "Вдохновение", "Красивые образы, истории и открытия."],
-      ["order", "Порядок", "Структура, ясность и ощущение контроля."],
-      ["beauty", "Эстетика", "Визуальное удовольствие и атмосфера."],
-      ["learning", "Развитие", "Новые знания и интересные темы."]
-    ]
+(() => {
+  const questions = window.UNIVERSE_QUESTIONS;
+
+  if (!Array.isArray(questions) || questions.length !== 30) {
+    document.getElementById("testContent").textContent =
+      "Не удалось загрузить вопросы. Проверь файл js/questions.js.";
+    return;
   }
-];
 
-let current = 0;
-const selected = {};
+  const STORAGE_KEY = "your-universe-test-v1";
+  const answersEl = document.getElementById("answers");
+  const next = document.getElementById("next");
+  const back = document.getElementById("back");
 
-const answersEl = document.getElementById("answers");
-const next = document.getElementById("next");
-const back = document.getElementById("back");
+  let saved = {};
 
-function render() {
-  const q = questions[current];
-  document.getElementById("question").textContent = q.title;
-  document.getElementById("hint").textContent = q.hint;
-  document.getElementById("note").textContent = q.note;
-  document.getElementById("questionNumber").textContent =
-    "ВОПРОС " + String(current + 1).padStart(2, "0");
-  document.getElementById("counter").textContent =
-    String(current + 1).padStart(2, "0") + " / 30";
-  document.getElementById("progress").style.width =
-    ((current + 1) / 30 * 100) + "%";
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    saved = {};
+  }
 
-  answersEl.innerHTML = "";
+  let current = Math.min(
+    Math.max(Number(saved.current) || 0, 0),
+    questions.length - 1
+  );
 
-  q.answers.forEach(([value, title, desc], index) => {
-    const button = document.createElement("button");
-    button.className = "answer";
-    button.type = "button";
-    button.dataset.value = value;
+  const answers = saved.answers || {};
 
-    if (q.multiple) {
-      button.innerHTML = `
-        <div class="answer-title">${title}</div>
-        <div class="answer-desc">${desc}</div>
-      `;
+  function getAnswer(id) {
+    return answers[id];
+  }
+
+  function hasAnswer(q) {
+    const value = getAnswer(q.id);
+
+    if (q.type === "text") return true;
+    if (q.type === "scale") return Number.isFinite(value);
+    if (q.type === "multi") return Array.isArray(value) && value.length > 0;
+
+    return typeof value === "string" && value.length > 0;
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      current,
+      answers
+    }));
+  }
+
+  function render() {
+    const q = questions[current];
+
+    document.getElementById("chapter").textContent = q.chapter;
+    document.getElementById("counter").textContent =
+      String(current + 1).padStart(2, "0") + " / 30";
+
+    document.getElementById("progress").style.width =
+      ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("questionNumber").textContent =
+      "ВОПРОС " + String(current + 1).padStart(2, "0");
+
+    document.getElementById("question").textContent = q.title;
+    document.getElementById("hint").textContent = q.hint || "";
+
+    answersEl.innerHTML = "";
+
+    if (q.type === "single" || q.type === "multi") {
+      renderOptions(q);
+    } else if (q.type === "scale") {
+      renderScale(q);
+    } else if (q.type === "text") {
+      renderText(q);
+    }
+
+    back.hidden = current === 0;
+    next.textContent = current === questions.length - 1
+      ? "ЗАВЕРШИТЬ →"
+      : "ПРОДОЛЖИТЬ →";
+
+    updateNext();
+    save();
+  }
+
+  function renderOptions(q) {
+    const selected = getAnswer(q.id);
+    const values = Array.isArray(selected) ? selected : [selected];
+
+    q.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "answer";
+
+      if (values.includes(option.value)) {
+        button.classList.add("selected");
+      }
+
+      if (q.id === 1) {
+        const art = document.createElement("div");
+        art.className = "art";
+        button.appendChild(art);
+      }
+
+      const title = document.createElement("div");
+      title.className = "answer-title";
+      title.textContent = option.label;
+      button.appendChild(title);
+
+      if (option.description) {
+        const desc = document.createElement("div");
+        desc.className = "answer-desc";
+        desc.textContent = option.description;
+        button.appendChild(desc);
+      }
+
+      button.addEventListener("click", () => {
+        if (q.type === "single") {
+          answers[q.id] = option.value;
+        } else {
+          const currentValues = Array.isArray(answers[q.id])
+            ? [...answers[q.id]]
+            : [];
+
+          if (currentValues.includes(option.value)) {
+            answers[q.id] = currentValues.filter(
+              value => value !== option.value
+            );
+          } else if (currentValues.length < q.maxSelections) {
+            answers[q.id] = [...currentValues, option.value];
+          }
+        }
+
+        render();
+      });
+
+      answersEl.appendChild(button);
+    });
+  }
+
+  function renderScale(q) {
+    const value = getAnswer(q.id) ?? q.min;
+
+    const wrap = document.createElement("div");
+    wrap.className = "scale-wrap";
+
+    const currentValue = document.createElement("div");
+    currentValue.className = "scale-current";
+    currentValue.textContent = value;
+
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = q.min;
+    slider.max = q.max;
+    slider.value = value;
+    slider.step = 1;
+
+    const labels = document.createElement("div");
+    labels.className = "scale-values";
+
+    const left = document.createElement("span");
+    left.textContent = q.labels[0];
+
+    const right = document.createElement("span");
+    right.textContent = q.labels[1];
+
+    labels.append(left, right);
+    wrap.append(currentValue, slider, labels);
+    answersEl.appendChild(wrap);
+
+    slider.addEventListener("input", () => {
+      answers[q.id] = Number(slider.value);
+      currentValue.textContent = slider.value;
+      save();
+      updateNext();
+    });
+
+    if (getAnswer(q.id) === undefined) {
+      answers[q.id] = Number(slider.value);
+    }
+  }
+
+  function renderText(q) {
+    const textarea = document.createElement("textarea");
+    textarea.className = "text-answer";
+    textarea.placeholder = q.placeholder || "";
+    textarea.value = getAnswer(q.id) || "";
+
+    textarea.addEventListener("input", () => {
+      answers[q.id] = textarea.value;
+      save();
+    });
+
+    answersEl.appendChild(textarea);
+  }
+
+  function updateNext() {
+    next.disabled = !hasAnswer(questions[current]);
+  }
+
+  next.addEventListener("click", () => {
+    if (!hasAnswer(questions[current])) return;
+
+    if (current < questions.length - 1) {
+      current++;
+      render();
     } else {
-      button.innerHTML = `
-        <div class="art art-${["one","two","three","four"][index]}"></div>
-        <div class="answer-title">${title}</div>
-        <div class="answer-desc">${desc}</div>
-      `;
+      finish();
     }
-
-    if ((selected[current] || []).includes(value)) {
-      button.classList.add("selected");
-    }
-
-    button.addEventListener("click", () => choose(value));
-    answersEl.appendChild(button);
   });
 
-  back.hidden = current === 0;
-  next.textContent = current === 0 ? "ПРОДОЛЖИТЬ →" : "СОХРАНИТЬ →";
-  updateNext();
-}
-
-function choose(value) {
-  const q = questions[current];
-  let values = selected[current] || [];
-
-  if (q.multiple) {
-    if (values.includes(value)) {
-      values = values.filter(item => item !== value);
-    } else if (values.length < 3) {
-      values = [...values, value];
+  back.addEventListener("click", () => {
+    if (current > 0) {
+      current--;
+      render();
     }
-  } else {
-    values = [value];
+  });
+
+  function finish() {
+    localStorage.setItem("your-universe-test-result", JSON.stringify({
+      answers,
+      completed: true,
+      completedAt: new Date().toISOString()
+    }));
+
+    document.getElementById("testContent").innerHTML = `
+      <div class="result">
+        <div class="eyebrow">YOUR UNIVERSE · COMPLETE</div>
+        <h2>Твоя история<br><em>начинается.</em></h2>
+        <p>Ты ответила на все 30 вопросов.<br>
+        Теперь у нас есть основа для создания твоей персональной вселенной.</p>
+        <button class="next" id="restart">ПРОЙТИ ЗАНОВО</button>
+      </div>
+    `;
+
+    document.getElementById("restart").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("your-universe-test-result");
+      location.reload();
+    });
   }
 
-  selected[current] = values;
-  render();
-}
-
-function updateNext() {
-  next.disabled = !(selected[current] && selected[current].length);
-}
-
-next.addEventListener("click", () => {
-  if (next.disabled) return;
-
-  if (current < questions.length - 1) {
-    current++;
-    render();
+  if (saved.completed) {
+    finish();
   } else {
-    localStorage.setItem("universe-test-answers", JSON.stringify(selected));
-    document.getElementById("question").textContent = "Твоя история начинается.";
-    document.getElementById("hint").textContent = "ПЕРВЫЕ ОТВЕТЫ СОХРАНЕНЫ";
-    answersEl.innerHTML = "<p>Мы уже сделали первый шаг к твоей вселенной. Следующие вопросы скоро появятся здесь.</p>";
-    next.hidden = true;
-    back.hidden = false;
-  }
-});
-
-back.addEventListener("click", () => {
-  if (current > 0) {
-    current--;
-    next.hidden = false;
     render();
   }
-});
-
-render();
+})();
 </script>
 </body>
 </html>
